@@ -143,6 +143,7 @@ Run every notebook in **Step 1_Data preparation** first, then every notebook in 
 
 **1. `Step 1_Download info for pros version.ipynb`**
 Identifies the last version posted before the study start date and retrieves its outcome information.
+The version history comes from an internal ClinicalTrials.gov endpoint that is not part of the documented public API and may change.
 *Writes:* `out_pro/{nctid}.json`, `inf_pro/{nctid}.json`
 
 **2. `Step 2_Download info for last version.ipynb`**
@@ -266,6 +267,8 @@ Model output is not fully deterministic even with a fixed seed, and the model ve
 ---
 
 ## 8. Change log
+
+**December 2026.** `Step 1_Download info for pros version.ipynb` was updated so that all requests to ClinicalTrials.gov share one session. Since September 2026 the version history endpoint requires a session cookie that the site sets on the first request, and the copy posted here earlier, which sent each request separately, could no longer retrieve registration versions. The information retrieved and the files written are unchanged. No other notebook or prompt changed.
 
 **November 2026.** `Step 2_Define_Compare_Metric_Type_Time.ipynb` was updated so that each task reads the latest-version outcomes from its own folder: `out_last_metric/` for specific metric, `out_last_agg/` for aggregation method and `out_last_time/` for timepoint. The copy posted here earlier read `out_last_cut/` for all three tasks. That folder holds only the outcome title, description, time frame and classes, so the prompts for specific metric and aggregation method did not receive the results-section fields they refer to (measure type, measure of dispersion/precision, unit of measure, statistical analysis method, outcome analysis parameter type). No other notebook or prompt changed.
 
